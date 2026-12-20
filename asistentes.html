@@ -8,8 +8,78 @@
 <title>Asistentes · Mis 18 años</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+// ============================================================
+//  CONFIGURACIÓN DE LA INVITACIÓN — cambia solo esto
+// ============================================================
+window.INVITACION = {
+  festejado: "Logan David",
+  titulo: "Mis 18 años",
+  frase: "Gracias a Dios llego a mis 18 años, y me encantaría celebrarlo {contigo}.",
+
+  // Fecha y hora del evento (hora de Ciudad de México, UTC-6)
+  inicio: "2026-12-23T14:30:00-06:00",
+  fin:    "2026-12-23T18:30:00-06:00",
+
+  lugarNombre: "Mi casa",
+  mapsUrl: "https://goo.gl/maps/J3KHE5CEbostUbF1A",
+
+  // Tema de color: "ejecutivo" | "vision" | "ambicion"
+  tema: "ejecutivo",
+
+  // Música (dominio público): Bach, "Air" — U.S. Air Force Band, vía Wikimedia Commons
+  musicaUrl: "musica.mp3",
+  musicaAlterna: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+
+  // Base de datos (Supabase). La clave publicable es segura en el navegador:
+  // la tabla solo permite AGREGAR confirmaciones; leerlas exige el PIN.
+  supabaseUrl: "https://zjqkllhnwaxeznskyvok.supabase.co",
+  supabaseKey: "sb_publishable_qxicgEPIwS7hlVfJD7YbCQ_l2ulIa9R"
+};
+
+// Paletas (psicología del color)
+window.TEMAS = {
+  ejecutivo: { // negro + dorado: poder, logro, prestigio
+    bg: "#0d0d0f", bg2: "#17161a", card: "rgba(255,255,255,.04)", line: "rgba(201,162,75,.28)",
+    text: "#f3eee3", muted: "#a59f93", accent: "#c9a24b", accent2: "#e8cf8f", onAccent: "#141210"
+  },
+  vision: { // azul medianoche + oro: confianza, inteligencia, serenidad, fe
+    bg: "#0a1630", bg2: "#10203f", card: "rgba(255,255,255,.05)", line: "rgba(214,184,110,.30)",
+    text: "#eef2fa", muted: "#9eabc4", accent: "#d6b86e", accent2: "#f1dfa8", onAccent: "#0a1630"
+  },
+  ambicion: { // verde profundo + verde vivo + oro: crecimiento, energía, éxito
+    bg: "#0b1f17", bg2: "#11291f", card: "rgba(255,255,255,.045)", line: "rgba(98,196,112,.30)",
+    text: "#eef5ef", muted: "#9fb5a6", accent: "#5cc46e", accent2: "#d7bd72", onAccent: "#07150f"
+  }
+};
+
+window.aplicarTema = function () {
+  const q = new URLSearchParams(location.search).get("tema");
+  const nombre = (q && TEMAS[q]) ? q : INVITACION.tema;
+  const t = TEMAS[nombre] || TEMAS.ejecutivo;
+  const r = document.documentElement.style;
+  for (const k in t) r.setProperty("--" + k, t[k]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.bg);
+  return nombre;
+};
+
+// Familias invitadas (se muestran al instante, sin esperar a la base de datos).
+// Si cambias integrantes aquí, cámbialos también en la tabla cumple23_familias de Supabase.
+window.FAMILIAS = {
+  "abuelitos-bocanegra-9tqg": { nombre: "Abuelitos Bocanegra", integrantes: ["Abuelito Beto", "Abuelita Leo"] },
+  "abuelitos-zumpango-gkfw": { nombre: "Abuelitos Zumpango", integrantes: ["Abuelita Rosa", "Abuelito Beto"] },
+  "tio-beto-w2hi": { nombre: "Tío Beto", integrantes: ["Humberto"] },
+  "sanchez-severo-k3h6": { nombre: "Familia Sánchez Severo", integrantes: ["Gaby", "Rafa", "Ari", "Nati"] },
+  "garcia-severo-heh6": { nombre: "Familia García Severo", integrantes: ["Rocío", "Christian", "Lalo", "Fany"] },
+  "noe-iubp": { nombre: "Noe y compañía", integrantes: ["Noe", "Arely"] },
+  "barrera-sanchez-po3h": { nombre: "Familia Barrera Sánchez", integrantes: ["Cecilia", "Alberto", "Jay", "Deni", "Emma"] },
+  "rodriguez-barrera-242d": { nombre: "Familia Rodríguez Barrera", integrantes: ["Edith", "Miguel", "Esme", "Leo", "Ángel"] },
+  "ruelas-barrera-gf5n": { nombre: "Familia Ruelas Barrera", integrantes: ["Selenne", "Hugo", "Wany", "Bibi"] },
+  "landeros-barrera-dl2l": { nombre: "Familia Landeros Barrera", integrantes: ["Ivonne", "Antonio", "Isra", "Fer"] }
+};
+
+</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
@@ -157,6 +227,9 @@
     setTimeout(() => $("copiar").textContent = "Copiar lista de confirmados", 1800);
   };
 
+  // Mostrar familias y links al instante; los estados llegan después
+  fams = Object.entries(window.FAMILIAS || {}).map(([codigo, f]) => ({ codigo, ...f, resp: {}, respondio: false }));
+  pintar(); $("act").textContent = "Cargando respuestas…";
   const ciclo = () => cargar().catch(() => $("error").textContent = "Sin conexión. Reintentando…");
   ciclo(); setInterval(ciclo, 15000);
 </script>
