@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="robots" content="noindex, nofollow">
+<title>Asistentes · Cumpleaños de Logan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Manrope", system-ui, sans-serif; color: var(--text); min-height: 100vh; background: var(--bg); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(900px 500px at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), linear-gradient(180deg, var(--bg), var(--bg2)); }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 30px 18px 60px; }
+  .k { letter-spacing: .3em; text-transform: uppercase; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 40px; font-weight: 500; margin: 6px 0 4px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 16px; }
+  input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--text);
+    font: 600 22px "Manrope"; letter-spacing: .4em; text-align: center; outline: none; }
+  input:focus { border-color: var(--accent); }
+  .btn { width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 12px; cursor: pointer; font: 700 15px "Manrope";
+    background: linear-gradient(135deg, var(--accent2), var(--accent)); color: var(--onAccent); }
+  .btn.sec { background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+  .btn:active { transform: scale(.98); }
+  .error { color: #ff8a80; font-size: 14px; text-align: center; margin-top: 10px; min-height: 1em; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { text-align: center; padding: 16px 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+  .stat b { display: block; font: 600 40px "Cormorant Garamond", serif; color: var(--accent2); line-height: 1; }
+  .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .stat.grande { grid-column: 1 / -1; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent); }
+  .stat.grande b { font-size: 64px; }
+
+  .barra { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 12px; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .8s ease; }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tabs button { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 13px "Manrope"; cursor: pointer; }
+  .tabs button.on { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
+  ul { list-style: none; display: grid; gap: 8px; }
+  li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.18); }
+  .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 700;
+    background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent2); }
+  li.no .av { background: rgba(255,255,255,.06); color: var(--muted); }
+  li .n { font-weight: 600; }
+  li .d { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  li .m { font-size: 13px; margin-top: 6px; font-style: italic; color: var(--text); opacity: .85; }
+  .pill { margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap;
+    background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent2); }
+  li.no .pill { background: rgba(255,255,255,.06); color: var(--muted); }
+  .vacio { text-align: center; color: var(--muted); padding: 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .vivo { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .vivo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: p 1.6s infinite; }
+  @keyframes p { 50% { opacity: .3 } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Lista en vivo</p>
+  <h1 class="serif">Asistentes</h1>
+  <p class="muted" id="sub">Cumpleaños de Logan</p>
+
+  <p class="error" id="error"></p>
+
+  <section id="panel">
+    <div class="card">
+      <div class="stats">
+        <div class="stat grande"><b id="sPersonas">0</b><span>Personas confirmadas (con acompañantes)</span></div>
+        <div class="stat"><b id="sSi">0</b><span>Sí van</span></div>
+        <div class="stat"><b id="sAcomp">0</b><span>Acompañ.</span></div>
+        <div class="stat"><b id="sNo">0</b><span>No van</span></div>
+      </div>
+      <div class="barra"><i id="barra"></i></div>
+      <p class="muted" style="font-size:12px;margin-top:6px" id="pct"></p>
+    </div>
+
+    <div class="card">
+      <div class="top" style="margin-bottom:12px">
+        <strong>Respuestas</strong>
+        <span class="vivo" id="act">En vivo</span>
+      </div>
+      <div class="tabs">
+        <button data-f="todos" class="on">Todos</button>
+        <button data-f="si">Sí van</button>
+        <button data-f="no">No van</button>
+      </div>
+      <ul id="lista"></ul>
+    </div>
+
+    <button class="btn" id="copiar">Copiar lista para WhatsApp</button>
+  </section>
+</main>
+
+<script>
+  const C = window.INVITACION; aplicarTema();
+  const $ = (id) => document.getElementById(id);
+  let datos = [], filtro = "todos", timer;
+
+  async function cargar() {
+    const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/cumple23_lista`, {
+      method: "POST",
+      headers: { apikey: C.supabaseKey, "Content-Type": "application/json" },
+      body: "{}"
+    });
+    if (!r.ok) throw new Error("red");
+    datos = (await r.json()).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    pintar();
+    $("act").textContent = "En vivo · " + new Date().toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
+  }
+
+  function pintar() {
+    const si = datos.filter(d => d.asistira), no = datos.filter(d => !d.asistira);
+    const acomp = si.reduce((t, d) => t + d.acompanantes, 0);
+    $("sPersonas").textContent = si.length + acomp;
+    $("sSi").textContent = si.length; $("sNo").textContent = no.length; $("sAcomp").textContent = acomp;
+    const p = datos.length ? Math.round(si.length / datos.length * 100) : 0;
+    $("barra").style.width = p + "%";
+    $("pct").textContent = datos.length ? `${p}% de quienes respondieron sí van · ${datos.length} respuestas` : "Aún no hay respuestas";
+
+    const vis = filtro === "si" ? si : filtro === "no" ? no : datos;
+    const ul = $("lista"); ul.innerHTML = "";
+    if (!vis.length) { ul.innerHTML = '<li class="vacio" style="display:block">Nada por aquí todavía</li>'; return; }
+    for (const d of vis) {
+      const li = document.createElement("li"); li.className = d.asistira ? "" : "no";
+      const ini = d.nombre.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+      const cuando = new Date(d.created_at).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+      li.innerHTML = `<div class="av"></div><div style="flex:1;min-width:0"><div class="n"></div><div class="d"></div></div><span class="pill"></span>`;
+      li.querySelector(".av").textContent = ini;
+      li.querySelector(".n").textContent = d.nombre;
+      li.querySelector(".d").textContent = cuando;
+      li.querySelector(".pill").textContent = d.asistira ? (d.acompanantes ? `+${d.acompanantes}` : "Va") : "No va";
+      if (d.mensaje) { const m = document.createElement("div"); m.className = "m"; m.textContent = `“${d.mensaje}”`; li.children[1].appendChild(m); }
+      ul.appendChild(li);
+    }
+  }
+
+  async function entrar() {
+    try { await cargar(); $("error").textContent = ""; }
+    catch { $("error").textContent = "Sin conexión. Reintentando…"; }
+  }
+  entrar(); timer = setInterval(entrar, 15000);
+
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); filtro = b.dataset.f; pintar();
+  });
+
+  $("copiar").onclick = async () => {
+    const si = datos.filter(d => d.asistira);
+    const total = si.reduce((t, d) => t + 1 + d.acompanantes, 0);
+    const txt = `🎉 Cumpleaños de ${C.festejado} — ${total} personas\n` +
+      si.map((d, i) => `${i + 1}. ${d.nombre}${d.acompanantes ? ` (+${d.acompanantes})` : ""}`).join("\n");
+    try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "¡Copiada!"; }
+    catch { $("copiar").textContent = "No se pudo copiar"; }
+    setTimeout(() => $("copiar").textContent = "Copiar lista para WhatsApp", 1800);
+  };
+</script>
+</body>
+</html>
