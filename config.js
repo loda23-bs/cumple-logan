@@ -17,7 +17,8 @@ window.INVITACION = {
   tema: "ejecutivo",
 
   // Música (dominio público): Bach, "Air" — U.S. Air Force Band, vía Wikimedia Commons
-  musicaUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+  musicaUrl: "musica.mp3",
+  musicaAlterna: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
 
   // Base de datos (Supabase). La clave publicable es segura en el navegador:
   // la tabla solo permite AGREGAR confirmaciones; leerlas exige el PIN.
