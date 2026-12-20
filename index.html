@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<script src="config.js?v=6"></script>
 <style>
   :root { --r: 20px; --ease: cubic-bezier(.22,1,.36,1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -227,6 +227,42 @@
   .sello { font-size: 40px; letter-spacing: .02em; }
   .sello-wrap::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1px solid var(--line); }
 
+  /* ===== Responsive ===== */
+  html, body { overflow-x: hidden; }
+  .romano { font-size: clamp(96px, 30vw, 300px); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rejilla > .card { min-width: 0; }
+  @media (max-width: 370px) {
+    main { padding: 22px 14px 120px; }
+    .card { padding: 26px 16px; }
+    .fecha .dia { font-size: 58px; }
+    .fecha .lado { letter-spacing: .1em; font-size: 11px; }
+    .cuenta { gap: 6px; } .num b { font-size: 26px; }
+    .fila2 { grid-template-columns: 1fr; }
+    .centro h2 { font-size: 36px; }
+    .card h3::before, .card h3::after { display: none; }
+  }
+  @media (min-width: 700px) {
+    main { max-width: 640px; padding-top: 40px; }
+    h1 { font-size: 92px; }
+  }
+  @media (min-width: 1000px) {
+    main { max-width: 1060px; }
+    header { padding: 56px 0 30px; }
+    h1 { font-size: 112px; }
+    .frase { max-width: 520px; font-size: 16px; }
+    .rejilla { grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
+    .rejilla > .card { margin-top: 22px; }
+    .rejilla > [aria-label="Fecha"], .rejilla > [aria-label="Cuenta regresiva"] { min-height: 236px; display: flex; flex-direction: column; justify-content: center; }
+    body #barraCta { left: 50%; right: auto; width: 420px; transform: translate(-50%, 150%); }
+    body #barraCta.ver { transform: translate(-50%, 0); }
+  }
+  @media (max-height: 560px) and (orientation: landscape) {
+    .sello-wrap { width: 96px; height: 96px; margin-bottom: 14px; } .sello { width: 78px; height: 78px; font-size: 28px; }
+    .anillo { -webkit-mask: radial-gradient(circle, transparent 45px, #000 46px); mask: radial-gradient(circle, transparent 45px, #000 46px); }
+    .centro h2 { font-size: 32px; margin-bottom: 16px; } .toca { margin-top: 10px; }
+  }
+
   /* ===== Integrantes ===== */
   .para { margin-top: 14px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
   .para b { color: var(--accent2); font-weight: 600; }
@@ -342,6 +378,7 @@
     <button id="bajar" type="button" aria-label="Ver detalles"><span class="raton"></span>Desliza para ver más</button>
   </header>
 
+  <div class="rejilla">
   <section class="card rev" aria-label="Fecha"><i class="esquina a"></i><i class="esquina b"></i><i class="esquina c"></i><i class="esquina d"></i>
     <div class="fecha">
       <div class="lado esc" id="diaSemana"></div>
@@ -413,6 +450,7 @@
     </div>
   </section>
 
+  </div>
   <footer class="rev">
     Hecho con cariño ✦ Logan<br>
     Música: J. S. Bach, <em>Air</em> — U.S. Air Force Band (dominio público, Wikimedia Commons)
@@ -515,11 +553,16 @@
 
   // ---------- Música con entrada suave
   const audio = $("audio"), btnM = $("musica");
-  audio.src = C.musicaUrl; audio.volume = .3; audio.load();
-  function fade(to, ms = 1800) { const from = audio.volume, t0 = performance.now();
+  audio.src = C.musicaUrl; audio.volume = 1; audio.load();
+  function fade(to, ms = 1800) { if (to > 0) { audio.volume = 1; return; } const from = audio.volume, t0 = performance.now();
     (function paso(t) { const k = Math.min((t - t0) / ms, 1); audio.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(paso); else if (to === 0) audio.pause(); })(t0); }
-  const play = () => { btnM.classList.add("sonando"); const p = audio.play(); if (p) p.then(() => fade(.6, 900)).catch(() => btnM.classList.remove("sonando")); };
-  btnM.onclick = () => audio.paused ? (audio.volume = .3, play()) : (btnM.classList.remove("sonando"), fade(0, 500));
+  audio.addEventListener("playing", () => btnM.classList.add("sonando"));
+  audio.addEventListener("pause", () => btnM.classList.remove("sonando"));
+  let fuenteAlterna = false;
+  audio.addEventListener("error", () => { if (!fuenteAlterna && C.musicaAlterna) { fuenteAlterna = true; audio.src = C.musicaAlterna; audio.load(); audio.play().catch(() => {}); } });
+  const play = () => { audio.muted = false; audio.volume = 1; const p = audio.play(); if (p) p.catch(() => { tip("Toca aquí para activar la música"); }); };
+  function tip(t) { const el = $("tipMusica"); el.textContent = t; el.classList.add("ver"); setTimeout(() => el.classList.remove("ver"), 4000); }
+  btnM.onclick = () => audio.paused ? play() : audio.pause();
 
   // ---------- Abrir: telón + confeti
   $("abrir").addEventListener("click", (e) => {
@@ -559,7 +602,7 @@
   new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; actualizarCta(); }, { threshold: .2 }).observe($("rsvp"));
   function actualizarCta() { $("barraCta").classList.toggle("ver", document.body.classList.contains("listo") && scrollY > 260 && !rsvpVisible && !guardado); }
   addEventListener("scroll", actualizarCta, { passive: true });
-  $("abrir").addEventListener("click", () => { setTimeout(() => { $("tipMusica").classList.add("ver"); setTimeout(() => $("tipMusica").classList.remove("ver"), 3500); }, 2200); });
+  $("abrir").addEventListener("click", () => { setTimeout(() => { if (!audio.paused) tip("Toca para pausar la música"); }, 2200); });
 
   // ---------- Familia (link personal)
   const KEY = "rsvp-cumple-" + codigo;
