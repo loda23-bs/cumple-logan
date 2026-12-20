@@ -7,8 +7,8 @@ window.INVITACION = {
   frase: "Gracias a Dios llego a mis 18 años, y me encantaría celebrarlo {contigo}.",
 
   // Fecha y hora del evento (hora de Ciudad de México, UTC-6)
-  inicio: "2026-12-23T15:00:00-06:00",
-  fin:    "2026-12-23T19:00:00-06:00",
+  inicio: "2026-12-23T14:30:00-06:00",
+  fin:    "2026-12-23T18:30:00-06:00",
 
   lugarNombre: "Mi casa",
   mapsUrl: "https://goo.gl/maps/J3KHE5CEbostUbF1A",
