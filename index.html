@@ -187,6 +187,46 @@
   @keyframes eq { 0%,100% { height: 4px } 50% { height: 18px } }
 
   [hidden] { display: none !important; }
+  /* ===== Aesthetic ===== */
+  .foil { background: linear-gradient(100deg, var(--accent) 0%, var(--accent2) 22%, #fff6dc 32%, var(--accent2) 42%, var(--accent) 60%, var(--accent2) 80%, var(--accent) 100%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 7s linear infinite; }
+  @keyframes foil { from { background-position: 120% 0 } to { background-position: -120% 0 } }
+  .bokeh { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bokeh i { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .22;
+    background: radial-gradient(circle, var(--accent2), transparent 70%); animation: deriva 22s ease-in-out infinite alternate; }
+  .bokeh i:nth-child(1) { width: 260px; height: 260px; left: -80px; top: 10%; }
+  .bokeh i:nth-child(2) { width: 200px; height: 200px; right: -60px; top: 45%; animation-duration: 28s; animation-delay: -6s; }
+  .bokeh i:nth-child(3) { width: 320px; height: 320px; left: 20%; bottom: -140px; animation-duration: 34s; animation-delay: -12s; opacity: .14; }
+  @keyframes deriva { 0% { transform: translate(0,0) scale(1) } 50% { transform: translate(40px,-30px) scale(1.15) } 100% { transform: translate(-30px,40px) scale(.95) } }
+  .marco { position: absolute; inset: 14px; z-index: 3; pointer-events: none; border: 1px solid var(--line); transition: opacity .6s; }
+  .marco::before { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); }
+  .marco b { position: absolute; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
+  .marco b:nth-child(1) { top: -5px; left: -5px } .marco b:nth-child(2) { top: -5px; right: -5px } .marco b:nth-child(3) { bottom: -5px; left: -5px } .marco b:nth-child(4) { bottom: -5px; right: -5px }
+  #sobre.abierto .marco { opacity: 0; }
+  .entra.foil { animation: entra 1s var(--ease) .55s forwards, foil 7s linear infinite; }
+  .romano { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: -1; pointer-events: none; white-space: nowrap;
+    font: 500 clamp(150px, 44vw, 230px)/1 "Cormorant Garamond", serif; color: transparent; letter-spacing: .02em;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 38%, transparent); opacity: 0; }
+  .listo .romano { animation: romano 2.4s var(--ease) .3s forwards; }
+  @keyframes romano { from { opacity: 0; transform: translateX(-50%) scale(1.15); letter-spacing: .3em } to { opacity: .3; transform: translateX(-50%) scale(1); letter-spacing: .02em } }
+  header { position: relative; }
+  .deco { display: block; margin: 26px auto 0; width: 220px; height: 22px; color: var(--accent); opacity: 0; }
+  .listo .deco { animation: entra 1.2s var(--ease) 1.3s forwards; }
+  .deco path { stroke-dasharray: 260; stroke-dashoffset: 260; }
+  .listo .deco path { animation: trazo 2.2s var(--ease) 1.4s forwards; }
+  .card { border-radius: 8px; padding: 30px 24px; outline: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); outline-offset: -8px; }
+  .card h3 { font-style: italic; font-size: 30px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .card h3::before, .card h3::after { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+  .card h3::after { transform: scaleX(-1); }
+  .esquina { position: absolute; width: 14px; height: 14px; border-color: var(--accent); border-style: solid; opacity: .8; pointer-events: none; }
+  .esquina.a { top: 12px; left: 12px; border-width: 1px 0 0 1px } .esquina.b { top: 12px; right: 12px; border-width: 1px 1px 0 0 }
+  .esquina.c { bottom: 12px; left: 12px; border-width: 0 0 1px 1px } .esquina.d { bottom: 12px; right: 12px; border-width: 0 1px 1px 0 }
+  .cuenta > div { border-radius: 6px; background: transparent; }
+  .num b { font-weight: 500; }
+  .miembro { border-radius: 8px; } .opciones, .rapido button, .btn { border-radius: 8px; }
+  .sello { font-size: 40px; letter-spacing: .02em; }
+  .sello-wrap::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1px solid var(--line); }
+
   /* ===== Integrantes ===== */
   .para { margin-top: 14px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
   .para b { color: var(--accent2); font-weight: 600; }
@@ -271,12 +311,14 @@
 <canvas id="polvo"></canvas>
 <div id="progreso"></div>
 
+<div class="bokeh"><i></i><i></i><i></i></div>
 <div id="sobre" role="dialog" aria-label="Abrir invitación">
   <div class="mitad arriba"></div><div class="mitad abajo"></div>
+  <div class="marco"><b></b><b></b><b></b><b></b></div>
   <div class="centro">
-    <div class="sello-wrap entra d1"><div class="anillo"></div><div class="sello serif">L</div></div>
+    <div class="sello-wrap entra d1"><div class="anillo"></div><div class="sello serif">XVIII</div></div>
     <p class="k entra d2" id="sobreK">Invitación personal para</p>
-    <h2 class="serif entra d3" id="sobreNombre">…</h2>
+    <h2 class="serif entra d3 foil" id="sobreNombre">…</h2>
     <button class="btn btn-primario brillo pulso entra d4" id="abrir">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       Toca para abrir tu invitación
@@ -288,25 +330,28 @@
 
 <main>
   <header>
+    <span class="romano" aria-hidden="true">XVIII</span>
     <p class="k" id="kInv">Están invitados</p>
     <h1 class="serif" id="nombre" aria-label="Logan David"></h1>
-    <p class="sub serif" id="titulo">Mi cumpleaños</p>
+    <p class="sub serif foil" id="titulo">Mi cumpleaños</p>
     <p class="frase" id="frase"></p>
     <p class="para frase" id="para"></p>
-    <div class="orn"><span>✦</span></div>
+    <svg class="deco" viewBox="0 0 220 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <path d="M0 11h80M140 11h80M86 11l8-8 8 8-8 8zM118 11l8-8 8 8-8 8z"/><path d="M104 11l6-6 6 6-6 6z" fill="currentColor"/>
+    </svg>
     <button id="bajar" type="button" aria-label="Ver detalles"><span class="raton"></span>Desliza para ver más</button>
   </header>
 
-  <section class="card rev" aria-label="Fecha">
+  <section class="card rev" aria-label="Fecha"><i class="esquina a"></i><i class="esquina b"></i><i class="esquina c"></i><i class="esquina d"></i>
     <div class="fecha">
       <div class="lado esc" id="diaSemana"></div>
-      <div class="dia serif esc" id="diaNum" style="transition-delay:.15s"></div>
+      <div class="dia serif esc foil" id="diaNum" style="transition-delay:.15s"></div>
       <div class="lado esc" id="hora" style="transition-delay:.3s"></div>
     </div>
     <p class="mes esc" id="mesAnio" style="transition-delay:.45s"></p>
   </section>
 
-  <section class="card rev" aria-label="Cuenta regresiva">
+  <section class="card rev" aria-label="Cuenta regresiva"><i class="esquina a"></i><i class="esquina b"></i><i class="esquina c"></i><i class="esquina d"></i>
     <h3 class="serif" id="faltan">Faltan</h3>
     <div class="cuenta" id="cuenta">
       <div class="esc"><span class="num"><b id="cd-d">0</b></span><span>Días</span></div>
@@ -316,7 +361,7 @@
     </div>
   </section>
 
-  <section class="card rev" aria-label="Detalles">
+  <section class="card rev" aria-label="Detalles"><i class="esquina a"></i><i class="esquina b"></i><i class="esquina c"></i><i class="esquina d"></i>
     <div class="centrado"><span class="paso"><b>1</b>Guarda la fecha</span></div>
     <h3 class="serif">Detalles</h3>
     <div class="datos">
@@ -346,7 +391,7 @@
     </div>
   </section>
 
-  <section class="card rev" id="rsvp" aria-label="Confirmar asistencia">
+  <section class="card rev" id="rsvp" aria-label="Confirmar asistencia"><i class="esquina a"></i><i class="esquina b"></i><i class="esquina c"></i><i class="esquina d"></i>
     <div class="centrado"><span class="paso"><b>2</b>Avísame si vas</span></div>
     <h3 class="serif">Confirma tu asistencia</h3>
     <form id="form" novalidate>
@@ -379,7 +424,7 @@
   Confirmar asistencia</a></div>
 <div id="tipMusica">Toca para pausar</div>
 <button id="musica" aria-label="Pausar o reanudar música"><span class="barras"><i></i><i></i><i></i><i></i></span></button>
-<audio id="audio" loop preload="none"></audio>
+<audio id="audio" loop preload="auto"></audio>
 
 <script>
   const C = window.INVITACION;
@@ -470,11 +515,11 @@
 
   // ---------- Música con entrada suave
   const audio = $("audio"), btnM = $("musica");
-  audio.src = C.musicaUrl; audio.volume = 0;
+  audio.src = C.musicaUrl; audio.volume = .3; audio.load();
   function fade(to, ms = 1800) { const from = audio.volume, t0 = performance.now();
     (function paso(t) { const k = Math.min((t - t0) / ms, 1); audio.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(paso); else if (to === 0) audio.pause(); })(t0); }
-  const play = () => audio.play().then(() => { btnM.classList.add("sonando"); fade(.55); }).catch(() => {});
-  btnM.onclick = () => audio.paused ? play() : (btnM.classList.remove("sonando"), fade(0, 600));
+  const play = () => { btnM.classList.add("sonando"); const p = audio.play(); if (p) p.then(() => fade(.6, 900)).catch(() => btnM.classList.remove("sonando")); };
+  btnM.onclick = () => audio.paused ? (audio.volume = .3, play()) : (btnM.classList.remove("sonando"), fade(0, 500));
 
   // ---------- Abrir: telón + confeti
   $("abrir").addEventListener("click", (e) => {
