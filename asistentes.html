@@ -5,163 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0f">
 <meta name="robots" content="noindex, nofollow">
-<title>Asistentes · Cumpleaños de Logan</title>
+<title>Asistentes · Mis 18 años</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   body { font-family: "Manrope", system-ui, sans-serif; color: var(--text); min-height: 100vh; background: var(--bg); }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(900px 500px at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), linear-gradient(180deg, var(--bg), var(--bg2)); }
-  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
-  main { max-width: 560px; margin: 0 auto; padding: 30px 18px 60px; }
+  main { max-width: 580px; margin: 0 auto; padding: 30px 16px 60px; }
   .k { letter-spacing: .3em; text-transform: uppercase; font-size: 12px; color: var(--accent); font-weight: 600; }
-  h1 { font-size: 40px; font-weight: 500; margin: 6px 0 4px; }
-  .muted { color: var(--muted); font-size: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 16px; }
-  input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--text);
-    font: 600 22px "Manrope"; letter-spacing: .4em; text-align: center; outline: none; }
-  input:focus { border-color: var(--accent); }
-  .btn { width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 12px; cursor: pointer; font: 700 15px "Manrope";
-    background: linear-gradient(135deg, var(--accent2), var(--accent)); color: var(--onAccent); }
-  .btn.sec { background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 600; }
-  .btn:active { transform: scale(.98); }
-  .error { color: #ff8a80; font-size: 14px; text-align: center; margin-top: 10px; min-height: 1em; }
-
+  h1 { font: 500 40px "Cormorant Garamond", serif; margin: 6px 0 2px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 14px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stat { text-align: center; padding: 16px 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
-  .stat b { display: block; font: 600 40px "Cormorant Garamond", serif; color: var(--accent2); line-height: 1; }
-  .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .stat { text-align: center; padding: 14px 6px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.15); }
+  .stat b { display: block; font: 600 38px/1 "Cormorant Garamond", serif; color: var(--accent2); }
+  .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
   .stat.grande { grid-column: 1 / -1; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent); }
   .stat.grande b { font-size: 64px; }
-
-  .barra { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 12px; }
-  .barra i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .8s ease; }
-
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .barra { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 14px; display: flex; }
+  .barra i { display: block; height: 100%; transition: width .8s ease; }
+  .barra .s { background: var(--accent); } .barra .n { background: rgba(255,120,110,.6); }
+  .leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .leyenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 16px; }
   .tabs button { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 13px "Manrope"; cursor: pointer; }
   .tabs button.on { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
-  ul { list-style: none; display: grid; gap: 8px; }
-  li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.18); }
-  .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 700;
-    background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent2); }
-  li.no .av { background: rgba(255,255,255,.06); color: var(--muted); }
-  li .n { font-weight: 600; }
-  li .d { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  li .m { font-size: 13px; margin-top: 6px; font-style: italic; color: var(--text); opacity: .85; }
-  .pill { margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap;
-    background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent2); }
-  li.no .pill { background: rgba(255,255,255,.06); color: var(--muted); }
-  .vacio { text-align: center; color: var(--muted); padding: 20px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .vivo { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .fam { margin-top: 12px; }
+  .fam .top { display: flex; align-items: center; gap: 10px; }
+  .fam h3 { font: 600 21px "Cormorant Garamond", serif; flex: 1; }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+  .badge.ok { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent2); }
+  .badge.pend { background: rgba(255,255,255,.07); color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .chip { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); }
+  .chip.si { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent2); border-color: transparent; }
+  .chip.no { color: #ff9a90; border-color: rgba(255,120,110,.35); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chip.pd { color: var(--muted); border-style: dashed; }
+  .acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acc button, .acc a { padding: 11px; border-radius: 11px; border: 1px solid var(--line); background: rgba(0,0,0,.2); color: var(--text);
+    font: 600 13px "Manrope"; cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .acc a.wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+  .acc svg { width: 16px; height: 16px; flex: none; }
+  .vivo { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
   .vivo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: p 1.6s infinite; }
   @keyframes p { 50% { opacity: .3 } }
-  [hidden] { display: none !important; }
+  .btn { width: 100%; margin-top: 14px; padding: 15px; border: 0; border-radius: 12px; cursor: pointer; font: 700 15px "Manrope";
+    background: linear-gradient(135deg, var(--accent2), var(--accent)); color: var(--onAccent); }
+  .error { color: #ff8a80; font-size: 14px; text-align: center; margin-top: 10px; min-height: 1em; }
 </style>
 </head>
 <body>
 <main>
-  <p class="k">Lista en vivo</p>
-  <h1 class="serif">Asistentes</h1>
-  <p class="muted" id="sub">Cumpleaños de Logan</p>
-
+  <p class="k">Panel de Logan</p>
+  <h1>Asistentes</h1>
+  <p class="muted">Mis 18 años · <span id="fecha"></span></p>
+  <span class="vivo" id="act">En vivo</span>
   <p class="error" id="error"></p>
 
-  <section id="panel">
-    <div class="card">
-      <div class="stats">
-        <div class="stat grande"><b id="sPersonas">0</b><span>Personas confirmadas (con acompañantes)</span></div>
-        <div class="stat"><b id="sSi">0</b><span>Sí van</span></div>
-        <div class="stat"><b id="sAcomp">0</b><span>Acompañ.</span></div>
-        <div class="stat"><b id="sNo">0</b><span>No van</span></div>
-      </div>
-      <div class="barra"><i id="barra"></i></div>
-      <p class="muted" style="font-size:12px;margin-top:6px" id="pct"></p>
+  <div class="card">
+    <div class="stats">
+      <div class="stat grande"><b id="sVan">0</b><span>Personas confirmadas</span></div>
+      <div class="stat"><b id="sNo">0</b><span>No van</span></div>
+      <div class="stat"><b id="sPend">0</b><span>Sin responder</span></div>
+      <div class="stat"><b id="sFam">0/0</b><span>Familias</span></div>
     </div>
+    <div class="barra"><i class="s" id="bS"></i><i class="n" id="bN"></i></div>
+    <div class="leyenda"><span><i style="background:var(--accent)"></i>Van</span><span><i style="background:rgba(255,120,110,.6)"></i>No van</span><span><i style="background:rgba(255,255,255,.15)"></i>Sin responder</span></div>
+  </div>
 
-    <div class="card">
-      <div class="top" style="margin-bottom:12px">
-        <strong>Respuestas</strong>
-        <span class="vivo" id="act">En vivo</span>
-      </div>
-      <div class="tabs">
-        <button data-f="todos" class="on">Todos</button>
-        <button data-f="si">Sí van</button>
-        <button data-f="no">No van</button>
-      </div>
-      <ul id="lista"></ul>
-    </div>
+  <div class="tabs">
+    <button data-f="todas" class="on">Todas</button>
+    <button data-f="resp">Respondieron</button>
+    <button data-f="pend">Pendientes</button>
+  </div>
+  <div id="lista"></div>
 
-    <button class="btn" id="copiar">Copiar lista para WhatsApp</button>
-  </section>
+  <button class="btn" id="copiar">Copiar lista de confirmados</button>
 </main>
 
 <script>
   const C = window.INVITACION; aplicarTema();
   const $ = (id) => document.getElementById(id);
-  let datos = [], filtro = "todos", timer;
+  const base = location.href.replace(/asistentes\.html.*$/, "");
+  let fams = [], filtro = "todas";
+  $("fecha").textContent = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", weekday: "long", day: "numeric", month: "long" }).format(new Date(C.inicio));
 
   async function cargar() {
-    const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/cumple23_lista`, {
-      method: "POST",
-      headers: { apikey: C.supabaseKey, "Content-Type": "application/json" },
-      body: "{}"
-    });
+    const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/cumple23_panel`, { method: "POST",
+      headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: "{}" });
     if (!r.ok) throw new Error("red");
-    datos = (await r.json()).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    fams = (await r.json()).map(f => {
+      const resp = Object.fromEntries((f.respuestas || []).map(x => [x.nombre, x.asistira]));
+      return { ...f, resp, respondio: (f.respuestas || []).length > 0 };
+    });
     pintar();
     $("act").textContent = "En vivo · " + new Date().toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
+    $("error").textContent = "";
+  }
+
+  function mensajeWA(f) {
+    const link = base + "?f=" + f.codigo;
+    const plural = f.integrantes.length > 1;
+    return `¡Hola, ${f.nombre}! ✨\n` +
+      `${plural ? "Los" : "Te"} invito a celebrar mis 18 años el ${$("fecha").textContent}.\n` +
+      `${plural ? "Abran su" : "Abre tu"} invitación aquí y ${plural ? "confirmen" : "confirma"} quién va:\n${link}`;
   }
 
   function pintar() {
-    const si = datos.filter(d => d.asistira), no = datos.filter(d => !d.asistira);
-    const acomp = si.reduce((t, d) => t + d.acompanantes, 0);
-    $("sPersonas").textContent = si.length + acomp;
-    $("sSi").textContent = si.length; $("sNo").textContent = no.length; $("sAcomp").textContent = acomp;
-    const p = datos.length ? Math.round(si.length / datos.length * 100) : 0;
-    $("barra").style.width = p + "%";
-    $("pct").textContent = datos.length ? `${p}% de quienes respondieron sí van · ${datos.length} respuestas` : "Aún no hay respuestas";
+    let van = 0, no = 0, pend = 0, total = 0;
+    fams.forEach(f => f.integrantes.forEach(n => { total++; if (!(n in f.resp)) pend++; else if (f.resp[n]) van++; else no++; }));
+    $("sVan").textContent = van; $("sNo").textContent = no; $("sPend").textContent = pend;
+    $("sFam").textContent = `${fams.filter(f => f.respondio).length}/${fams.length}`;
+    $("bS").style.width = (total ? van / total * 100 : 0) + "%"; $("bN").style.width = (total ? no / total * 100 : 0) + "%";
 
-    const vis = filtro === "si" ? si : filtro === "no" ? no : datos;
-    const ul = $("lista"); ul.innerHTML = "";
-    if (!vis.length) { ul.innerHTML = '<li class="vacio" style="display:block">Nada por aquí todavía</li>'; return; }
-    for (const d of vis) {
-      const li = document.createElement("li"); li.className = d.asistira ? "" : "no";
-      const ini = d.nombre.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
-      const cuando = new Date(d.created_at).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-      li.innerHTML = `<div class="av"></div><div style="flex:1;min-width:0"><div class="n"></div><div class="d"></div></div><span class="pill"></span>`;
-      li.querySelector(".av").textContent = ini;
-      li.querySelector(".n").textContent = d.nombre;
-      li.querySelector(".d").textContent = cuando;
-      li.querySelector(".pill").textContent = d.asistira ? (d.acompanantes ? `+${d.acompanantes}` : "Va") : "No va";
-      if (d.mensaje) { const m = document.createElement("div"); m.className = "m"; m.textContent = `“${d.mensaje}”`; li.children[1].appendChild(m); }
-      ul.appendChild(li);
+    const vis = fams.filter(f => filtro === "todas" || (filtro === "resp" ? f.respondio : !f.respondio));
+    const cont = $("lista"); cont.innerHTML = "";
+    for (const f of vis) {
+      const d = document.createElement("div"); d.className = "card fam";
+      const v = f.integrantes.filter(n => f.resp[n] === true).length;
+      d.innerHTML = `<div class="top"><h3></h3><span class="badge"></span></div><div class="chips"></div>
+        <div class="acc"><button type="button" class="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar mensaje</span></button>
+        <a class="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.1z"/></svg><span>WhatsApp</span></a></div>`;
+      d.querySelector("h3").textContent = f.nombre;
+      const bd = d.querySelector(".badge");
+      bd.className = "badge " + (f.respondio ? "ok" : "pend"); bd.textContent = f.respondio ? `Van ${v} de ${f.integrantes.length}` : "Sin responder";
+      const ch = d.querySelector(".chips");
+      f.integrantes.forEach(n => { const c = document.createElement("span"); c.className = "chip " + (!(n in f.resp) ? "pd" : f.resp[n] ? "si" : "no");
+        c.textContent = (!(n in f.resp) ? "" : f.resp[n] ? "✓ " : "✕ ") + n; ch.appendChild(c); });
+      const link = base + "?f=" + f.codigo;
+      const cp = d.querySelector(".cp"), lbl = cp.querySelector("span");
+      cp.onclick = async () => { try { await navigator.clipboard.writeText(mensajeWA(f)); lbl.textContent = "¡Copiado!"; } catch { lbl.textContent = "No se pudo"; }
+        setTimeout(() => lbl.textContent = "Copiar mensaje", 1600); };
+      d.querySelector(".wa").href = "https://wa.me/?text=" + encodeURIComponent(mensajeWA(f));
+      cont.appendChild(d);
     }
   }
 
-  async function entrar() {
-    try { await cargar(); $("error").textContent = ""; }
-    catch { $("error").textContent = "Sin conexión. Reintentando…"; }
-  }
-  entrar(); timer = setInterval(entrar, 15000);
-
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-    document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); filtro = b.dataset.f; pintar();
-  });
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("on")); b.classList.add("on"); filtro = b.dataset.f; pintar(); });
 
   $("copiar").onclick = async () => {
-    const si = datos.filter(d => d.asistira);
-    const total = si.reduce((t, d) => t + 1 + d.acompanantes, 0);
-    const txt = `🎉 Cumpleaños de ${C.festejado} — ${total} personas\n` +
-      si.map((d, i) => `${i + 1}. ${d.nombre}${d.acompanantes ? ` (+${d.acompanantes})` : ""}`).join("\n");
-    try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "¡Copiada!"; }
-    catch { $("copiar").textContent = "No se pudo copiar"; }
-    setTimeout(() => $("copiar").textContent = "Copiar lista para WhatsApp", 1800);
+    const lineas = []; let total = 0;
+    fams.forEach(f => { const v = f.integrantes.filter(n => f.resp[n] === true); if (v.length) { total += v.length; lineas.push(`• ${f.nombre}: ${v.join(", ")}`); } });
+    const txt = `🎉 Mis 18 años — ${total} personas confirmadas\n` + lineas.join("\n");
+    try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "¡Copiada!"; } catch { $("copiar").textContent = "No se pudo copiar"; }
+    setTimeout(() => $("copiar").textContent = "Copiar lista de confirmados", 1800);
   };
+
+  const ciclo = () => cargar().catch(() => $("error").textContent = "Sin conexión. Reintentando…");
+  ciclo(); setInterval(ciclo, 15000);
 </script>
 </body>
 </html>

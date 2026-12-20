@@ -3,8 +3,8 @@
 // ============================================================
 window.INVITACION = {
   festejado: "Logan David",
-  titulo: "Mi cumpleaños",
-  frase: "Gracias a Dios por un año más de vida. Me encantaría celebrarlo contigo.",
+  titulo: "Mis 18 años",
+  frase: "Gracias a Dios llego a mis 18 años, y me encantaría celebrarlo {contigo}.",
 
   // Fecha y hora del evento (hora de Ciudad de México, UTC-6)
   inicio: "2026-12-23T18:00:00-06:00",

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0f">
-<title>Cumpleaños de Logan · 23 de diciembre</title>
-<meta name="description" content="Estás invitado a mi cumpleaños. Confirma tu asistencia aquí.">
-<meta property="og:title" content="Estás invitado a mi cumpleaños">
+<title>Mis 18 años · Logan David</title>
+<meta name="description" content="Invitación personal a mis 18 años. Confirma tu asistencia aquí.">
+<meta property="og:title" content="Invitación a mis 18 años">
 <meta property="og:description" content="23 de diciembre · Confirma tu asistencia aquí">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,37 @@
   #musica.sonando .barras i:nth-child(2) { animation-delay: .15s } #musica.sonando .barras i:nth-child(3) { animation-delay: .3s } #musica.sonando .barras i:nth-child(4) { animation-delay: .45s }
   @keyframes eq { 0%,100% { height: 4px } 50% { height: 18px } }
 
+  [hidden] { display: none !important; }
+  /* ===== Integrantes ===== */
+  .para { margin-top: 14px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .para b { color: var(--accent2); font-weight: 600; }
+  .rapido { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rapido button { padding: 11px; border-radius: 11px; border: 1px dashed var(--line); background: none; color: var(--text);
+    font: 600 13px "Manrope"; cursor: pointer; transition: all .3s var(--ease); }
+  .rapido button:active { transform: scale(.96); }
+  .rapido button:hover { border-color: var(--accent); color: var(--accent2); }
+  .miembros { display: grid; gap: 8px; }
+  .miembro { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(0,0,0,.2); cursor: pointer; user-select: none; transition: background .35s, border-color .35s, transform .3s var(--ease);
+    opacity: 0; animation: entra .6s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms); }
+  .miembro:active { transform: scale(.98); }
+  .miembro .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; flex: none;
+    background: rgba(255,255,255,.06); color: var(--muted); transition: all .35s; }
+  .miembro .nm { font-weight: 600; flex: 1; }
+  .miembro .estado { font-size: 12px; font-weight: 700; color: var(--muted); transition: color .3s; }
+  .miembro .sw { width: 46px; height: 26px; border-radius: 99px; background: rgba(255,255,255,.12); position: relative; flex: none; transition: background .35s; }
+  .miembro .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    transition: transform .4s var(--ease); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .miembro.si { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .miembro.si .av { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: var(--onAccent); }
+  .miembro.si .sw { background: var(--accent); }
+  .miembro.si .sw::after { transform: translateX(20px); }
+  .miembro.si .estado { color: var(--accent2); }
+  .resumen { text-align: center; font-size: 13px; color: var(--muted); }
+  .resumen b { color: var(--accent2); }
+  #personal { text-align: center; }
+  #personal p { color: var(--muted); line-height: 1.6; max-width: 300px; margin: 0 auto; }
+
   /* ===== Llamados a la acción ===== */
   .pulso { position: relative; }
   .pulso::before { content: ""; position: absolute; inset: -4px; border-radius: 18px; border: 2px solid var(--accent2);
@@ -244,22 +275,24 @@
   <div class="mitad arriba"></div><div class="mitad abajo"></div>
   <div class="centro">
     <div class="sello-wrap entra d1"><div class="anillo"></div><div class="sello serif">L</div></div>
-    <p class="k entra d2">Tienes una invitación</p>
-    <h2 class="serif entra d3" id="sobreNombre">Logan David</h2>
+    <p class="k entra d2" id="sobreK">Invitación personal para</p>
+    <h2 class="serif entra d3" id="sobreNombre">…</h2>
     <button class="btn btn-primario brillo pulso entra d4" id="abrir">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       Toca para abrir tu invitación
     </button>
-    <p class="toca entra d4"><svg class="dedo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15.5a2 2 0 0 1 3-2.6L9 15"/></svg>Con música · 1 minuto</p>
+    <div id="personal" hidden><p>Esta invitación es personal. Pídele a Logan el link de tu familia.</p></div>
+    <p class="toca entra d4" id="tocaTxt"><svg class="dedo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15.5a2 2 0 0 1 3-2.6L9 15"/></svg>Con música · 1 minuto</p>
   </div>
 </div>
 
 <main>
   <header>
-    <p class="k">Estás invitado</p>
+    <p class="k" id="kInv">Están invitados</p>
     <h1 class="serif" id="nombre" aria-label="Logan David"></h1>
     <p class="sub serif" id="titulo">Mi cumpleaños</p>
     <p class="frase" id="frase"></p>
+    <p class="para frase" id="para"></p>
     <div class="orn"><span>✦</span></div>
     <button id="bajar" type="button" aria-label="Ver detalles"><span class="raton"></span>Desliza para ver más</button>
   </header>
@@ -317,28 +350,15 @@
     <div class="centrado"><span class="paso"><b>2</b>Avísame si vas</span></div>
     <h3 class="serif">Confirma tu asistencia</h3>
     <form id="form" novalidate>
-      <div class="esc">
-        <label class="t" for="fNombre">Tu nombre</label>
-        <div class="campo"><input type="text" id="fNombre" maxlength="60" autocomplete="name" placeholder="Nombre y apellido" required></div>
+      <p class="resumen esc">Toca a cada persona para marcar si va</p>
+      <div class="rapido esc" style="transition-delay:.1s">
+        <button type="button" id="todos">✓ Vamos todos</button>
+        <button type="button" id="nadie">✕ Nadie podrá</button>
       </div>
-      <div class="esc" style="transition-delay:.12s">
-        <span class="t">¿Vas a ir?</span>
-        <div class="opciones" id="opciones">
-          <span class="pastilla"></span>
-          <input type="radio" name="va" id="vaSi" value="si" checked><label for="vaSi">¡Ahí estaré!</label>
-          <input type="radio" name="va" id="vaNo" value="no"><label for="vaNo">No podré</label>
-        </div>
-      </div>
-      <div id="bloqueAcomp" class="esc" style="transition-delay:.24s"><div>
-        <span class="t">Acompañantes (además de ti)</span>
-        <div class="stepper">
-          <button type="button" id="menos" aria-label="Menos">−</button>
-          <output id="acomp">0</output>
-          <button type="button" id="mas" aria-label="Más">+</button>
-        </div>
-      </div></div>
+      <div class="miembros esc" id="miembros" style="transition-delay:.2s"></div>
+      <p class="resumen" id="conteo"></p>
       <p class="error" id="error"></p>
-      <button class="btn btn-primario brillo esc" style="transition-delay:.36s" type="submit" id="enviar">Confirmar mi asistencia ✦</button>
+      <button class="btn btn-primario brillo esc" style="transition-delay:.36s" type="submit" id="enviar">Confirmar asistencia ✦</button>
     </form>
     <div class="ok" id="ok" hidden>
       <div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
@@ -372,11 +392,12 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   // ---------- Textos
-  $("sobreNombre").textContent = C.festejado;
+  const codigo = new URLSearchParams(location.search).get("f") || "";
+  let FAM = null, estado = {};
   $("nombre").innerHTML = [...C.festejado].map((ch, i) =>
     ch === " " ? " " : `<span class="letra" style="--i:${i}" aria-hidden="true">${ch}</span>`).join("");
   $("titulo").textContent = C.titulo;
-  $("frase").textContent = C.frase;
+  $("frase").textContent = C.frase.replace("{contigo}", "con ustedes");
   const horaTxt = fmt({ hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?a\.?\s?m\.?/i, " AM").replace(/\s?p\.?\s?m\.?/i, " PM");
   $("diaSemana").textContent = cap(fmt({ weekday: "long" }));
   $("diaNum").textContent = fmt({ day: "numeric" });
@@ -389,7 +410,7 @@
 
   // ---------- Calendario
   const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const tituloEv = `Cumpleaños de ${C.festejado}`;
+  const tituloEv = `${C.titulo} de ${C.festejado}`;
   const desc = `${C.frase}\nUbicación: ${C.mapsUrl}\nInvitación: ${location.href.split("?")[0]}`;
   $("btnGoogle").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
     action: "TEMPLATE", text: tituloEv, dates: `${z(inicio)}/${z(fin)}`, details: desc, location: C.mapsUrl, ctz: TZ });
@@ -488,48 +509,91 @@
 
   // ---------- Llamados a la acción
   $("bajar").onclick = () => document.querySelector('[aria-label="Fecha"]').scrollIntoView({ behavior: "smooth", block: "center" });
-  $("ctaBtn").addEventListener("click", (e) => { e.preventDefault(); $("rsvp").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => !guardado && $("fNombre").focus({ preventScroll: true }), 700); });
+  $("ctaBtn").addEventListener("click", (e) => { e.preventDefault(); $("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });  });
   let rsvpVisible = false;
   new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; actualizarCta(); }, { threshold: .2 }).observe($("rsvp"));
   function actualizarCta() { $("barraCta").classList.toggle("ver", document.body.classList.contains("listo") && scrollY > 260 && !rsvpVisible && !guardado); }
   addEventListener("scroll", actualizarCta, { passive: true });
   $("abrir").addEventListener("click", () => { setTimeout(() => { $("tipMusica").classList.add("ver"); setTimeout(() => $("tipMusica").classList.remove("ver"), 3500); }, 2200); });
 
-  // ---------- Confirmación
-  let acomp = 0;
-  function pintarAcomp() { const o = $("acomp"); o.textContent = acomp; o.classList.remove("salta"); void o.offsetWidth; o.classList.add("salta"); }
-  $("mas").onclick = () => { acomp = Math.min(5, acomp + 1); pintarAcomp(); };
-  $("menos").onclick = () => { acomp = Math.max(0, acomp - 1); pintarAcomp(); };
-  document.querySelectorAll('input[name=va]').forEach(r => r.onchange = () => {
-    const no = $("vaNo").checked; $("bloqueAcomp").classList.toggle("oculto", no); $("opciones").classList.toggle("no", no); });
+  // ---------- Familia (link personal)
+  const KEY = "rsvp-cumple-" + codigo;
+  let guardado = null; try { guardado = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  const iniciales = (n) => n.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
-  function mostrarOk(d, festejar) {
-    $("form").hidden = true; $("ok").hidden = false;
-    const n = d.nombre.split(" ")[0];
-    $("okTitulo").textContent = d.asistira ? `¡Te espero, ${n}!` : `Gracias por avisar, ${n}`;
-    $("okTexto").textContent = d.asistira
-      ? (d.acompanantes ? `Confirmaste ${d.acompanantes + 1} personas. Guarda la fecha en tu calendario.` : "Tu lugar está confirmado. Guarda la fecha en tu calendario.")
-      : "Te voy a extrañar. ¡Gracias por responder!";
-    if (festejar && d.asistira) { const r = $("rsvp").getBoundingClientRect(); lanzarConfeti(innerWidth / 2, r.top + 60, 110); }
+  function pintarMiembros() {
+    const cont = $("miembros"); cont.innerHTML = "";
+    FAM.integrantes.forEach((n, i) => {
+      const d = document.createElement("div"); d.className = "miembro" + (estado[n] ? " si" : ""); d.style.setProperty("--i", i);
+      d.setAttribute("role", "switch"); d.setAttribute("aria-checked", !!estado[n]); d.tabIndex = 0;
+      d.innerHTML = `<span class="av"></span><span class="nm"></span><span class="estado"></span><span class="sw"></span>`;
+      d.querySelector(".av").textContent = iniciales(n); d.querySelector(".nm").textContent = n;
+      d.querySelector(".estado").textContent = estado[n] ? "Va" : "No va";
+      const alternar = () => { estado[n] = !estado[n]; d.classList.toggle("si", estado[n]); d.setAttribute("aria-checked", estado[n]);
+        d.querySelector(".estado").textContent = estado[n] ? "Va" : "No va"; contar(); };
+      d.onclick = alternar; d.onkeydown = (e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), alternar());
+      cont.appendChild(d);
+    });
+    contar();
   }
-  let guardado = null; try { guardado = JSON.parse(localStorage.getItem("rsvp-cumple") || "null"); } catch {}
-  if (guardado) mostrarOk(guardado, false);
-  $("cambiar").onclick = () => { $("ok").hidden = true; $("form").hidden = false; if (guardado) $("fNombre").value = guardado.nombre; };
+  function contar() {
+    const v = FAM.integrantes.filter(n => estado[n]).length;
+    $("conteo").innerHTML = v ? `Van <b>${v}</b> de ${FAM.integrantes.length}` : "Nadie de la familia podrá ir";
+  }
+  const marcar = (val) => { FAM.integrantes.forEach(n => estado[n] = val); pintarMiembros(); document.querySelectorAll(".miembro").forEach(m => m.style.animation = "none"); document.querySelectorAll(".miembro").forEach(m => m.style.opacity = 1); };
+  $("todos").onclick = () => marcar(true);
+  $("nadie").onclick = () => marcar(false);
+
+  function mostrarOk(festejar) {
+    $("form").hidden = true; $("ok").hidden = false;
+    const van = FAM.integrantes.filter(n => estado[n]);
+    const plural = FAM.integrantes.length > 1;
+    $("okTitulo").textContent = van.length ? (plural ? "¡Los espero!" : "¡Te espero!") : "Gracias por avisar";
+    $("okTexto").textContent = van.length
+      ? (van.length === FAM.integrantes.length && plural ? `Confirmaron todos: ${van.join(", ")}.` : `Confirmado: ${van.join(", ")}.`) + " Guarden la fecha en su calendario."
+      : (plural ? "Los voy a extrañar. ¡Gracias por responder!" : "Te voy a extrañar. ¡Gracias por responder!");
+    if (festejar && van.length) { const r = $("rsvp").getBoundingClientRect(); lanzarConfeti(innerWidth / 2, r.top + 60, 110); }
+  }
+  $("cambiar").onclick = () => { $("ok").hidden = true; $("form").hidden = false; pintarMiembros(); };
+
+  async function cargarFamilia() {
+    if (!codigo) return null;
+    const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/cumple23_familia`, { method: "POST",
+      headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_codigo: codigo }) });
+    if (!r.ok) throw new Error("red");
+    return await r.json();
+  }
+  cargarFamilia().then((f) => {
+    if (!f) { // link sin familia o inválido
+      $("sobreK").textContent = "Invitación"; $("sobreNombre").textContent = "Mis 18 años";
+      $("abrir").hidden = true; $("tocaTxt").hidden = true; $("personal").hidden = false; return;
+    }
+    FAM = f;
+    const plural = f.integrantes.length > 1;
+    $("sobreNombre").textContent = f.nombre;
+    $("kInv").textContent = plural ? "Están invitados" : "Estás invitado";
+    $("frase").textContent = C.frase.replace("{contigo}", plural ? "con ustedes" : "contigo");
+    $("para").innerHTML = ""; $("para").append("Para: "); const b = document.createElement("b"); b.textContent = f.nombre; $("para").append(b);
+    document.title = `${f.nombre} · Mis 18 años de Logan`;
+    const previas = Object.fromEntries((f.respuestas || []).map(x => [x.nombre, x.asistira]));
+    f.integrantes.forEach(n => estado[n] = (n in previas) ? previas[n] : true);
+    pintarMiembros();
+    if ((f.respuestas || []).length || guardado) { mostrarOk(false); guardado = guardado || true; }
+  }).catch(() => { $("sobreNombre").textContent = "Sin conexión"; $("abrir").hidden = true; $("personal").hidden = false;
+    $("personal").querySelector("p").textContent = "Revisa tu internet y vuelve a abrir el link."; });
 
   $("form").onsubmit = async (e) => {
-    e.preventDefault();
-    const nombre = $("fNombre").value.trim().replace(/\s+/g, " ");
-    if (nombre.length < 2) { $("error").textContent = "Escribe tu nombre, porfa."; const c = $("fNombre").parentElement; c.classList.remove("vibra"); void c.offsetWidth; c.classList.add("vibra"); $("fNombre").focus(); return; }
-    const datos = { nombre, asistira: $("vaSi").checked, acompanantes: $("vaSi").checked ? acomp : 0 };
+    e.preventDefault(); if (!FAM) return;
+    const filas = FAM.integrantes.map(n => ({ nombre: n, asistira: !!estado[n], acompanantes: 0, familia_codigo: codigo }));
     $("error").textContent = ""; $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
     try {
       const r = await fetch(`${C.supabaseUrl}/rest/v1/cumple23_rsvp`, { method: "POST",
-        headers: { apikey: C.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(datos) });
+        headers: { apikey: C.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(filas) });
       if (!r.ok) throw new Error(await r.text());
-      guardado = datos; try { localStorage.setItem("rsvp-cumple", JSON.stringify(datos)); } catch {}
-      mostrarOk(datos, true); actualizarCta();
+      guardado = true; try { localStorage.setItem(KEY, "true"); } catch {}
+      mostrarOk(true); actualizarCta();
     } catch (err) { console.error(err); $("error").textContent = "No se pudo enviar. Revisa tu internet e inténtalo otra vez."; }
-    finally { $("enviar").disabled = false; $("enviar").textContent = "Confirmar mi asistencia ✦"; }
+    finally { $("enviar").disabled = false; $("enviar").textContent = "Confirmar asistencia ✦"; }
   };
 </script>
 </body>
