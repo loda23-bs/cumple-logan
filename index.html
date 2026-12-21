@@ -724,11 +724,36 @@ window.FAMILIAS = {
   const local = (window.FAMILIAS || {})[codigo];
   // Registrar que la familia vio / abrió su invitación (no cuenta las visitas de Logan)
   let esLogan = false; try { esLogan = localStorage.getItem("soy-logan") === "1"; } catch {}
-  function registrar(tipo) {
+  // Tipo de dispositivo (no se puede obtener el número de teléfono)
+  const MARCAS = [[/^SM-|Galaxy/i,"Samsung"],[/^(Redmi|POCO|Mi |M2\d|2\d{3}[A-Z0-9]{3,})/i,"Xiaomi"],[/^moto|^XT\d/i,"Motorola"],[/^CPH/i,"OPPO"],[/^RMX/i,"Realme"],
+    [/^V2\d{3}|vivo/i,"vivo"],[/^(ELN|ANE|MAR|JNY|STK|VOG|ELS|NOH|NAM|BAH|MRX|DBY|AGS|HWI|HUAWEI|BRA|ALN|ABR)/i,"Huawei"],[/^(LM-|LG)/i,"LG"],[/^Pixel/i,"Google"],[/^(TECNO|KI\d|BG\d)/i,"Tecno"],[/^Infinix|^X6\d{2}/i,"Infinix"],[/^ZTE|^Blade/i,"ZTE"],[/^Nokia/i,"Nokia"],[/^(KB|NE|CPH2|ONEPLUS)/i,"OnePlus"],[/^Honor|^(RMO|LGE|CMA|VNE)-/i,"Honor"]];
+  async function dispositivo() {
+    const ua = navigator.userAgent; let modelo = "", so = "", nav = "";
+    try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      const h = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"]); modelo = (h.model || "").trim(); } } catch {}
+    if (/iPhone/.test(ua)) { modelo = "iPhone"; so = "iOS " + ((ua.match(/OS (\d+)/) || [])[1] || ""); }
+    else if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { modelo = "iPad"; so = "iPadOS"; }
+    else if (/Android/.test(ua)) { so = "Android " + ((ua.match(/Android (\d+)/) || [])[1] || "");
+      if (!modelo || modelo === "K") { const par = (ua.match(/\(([^)]*)\)/) || [])[1] || "";
+        const t = par.split(";").map(x => x.replace(/Build\/.*$/, "").trim())
+          .find(x => x && !/^(Linux|U|K|wv|Mobile|HarmonyOS|HMSCore.*|Android.*|[a-z]{2}[-_][a-z]{2,4})$/i.test(x));
+        if (t) modelo = t; } }
+    else if (/Windows/.test(ua)) { modelo = "Computadora"; so = "Windows"; }
+    else if (/Macintosh/.test(ua)) { modelo = "Mac"; so = "macOS"; }
+    else if (/Linux/.test(ua)) { modelo = "Computadora"; so = "Linux"; }
+    if (modelo && !/^(iPhone|iPad|Mac|Computadora)$/.test(modelo)) { const mk = MARCAS.find(([re]) => re.test(modelo)); if (mk && !modelo.toLowerCase().startsWith(mk[1].toLowerCase())) modelo = mk[1] + " " + modelo; }
+    if (/WhatsApp/i.test(ua)) nav = "WhatsApp"; else if (/HuaweiBrowser/i.test(ua)) nav = "Navegador Huawei"; else if (/SamsungBrowser/i.test(ua)) nav = "Samsung Internet";
+    else if (/MiuiBrowser|XiaoMi/i.test(ua)) nav = "Navegador Xiaomi"; else if (/FBAN|FBAV|Instagram/i.test(ua)) nav = "Facebook/Instagram"; else if (/EdgA?\//.test(ua)) nav = "Edge";
+    else if (/CriOS|Chrome\//.test(ua)) nav = "Chrome"; else if (/FxiOS|Firefox/.test(ua)) nav = "Firefox"; else if (/Safari/.test(ua)) nav = "Safari";
+    return [modelo || (/Mobile/.test(ua) ? "Celular" : "Dispositivo"), so.trim(), nav].filter(Boolean).join(" · ").slice(0, 120);
+  }
+  const dispP = dispositivo().catch(() => null);
+  async function registrar(tipo) {
     if (!local || esLogan) return;
+    const disp = await dispP;
     try { fetch(`${C.supabaseUrl}/rest/v1/cumple23_visitas`, { method: "POST", keepalive: true,
       headers: { apikey: C.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ familia_codigo: codigo, tipo }) }).catch(() => {}); } catch {}
+      body: JSON.stringify({ familia_codigo: codigo, tipo, dispositivo: disp }) }).catch(() => {}); } catch {}
   }
   registrar("vista");
   $("abrir").addEventListener("click", () => registrar("abierta"), { once: true });
