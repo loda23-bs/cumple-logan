@@ -111,6 +111,9 @@ window.FAMILIAS = {
   .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
   .badge.ok { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent2); }
   .badge.pend { background: rgba(255,255,255,.07); color: var(--muted); }
+  .visto { font-size: 12.5px; color: var(--muted); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+  .visto.si { color: var(--accent2); }
+  .visto svg { width: 16px; height: 16px; flex: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
   .chip { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); }
   .chip.si { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent2); border-color: transparent; }
@@ -142,7 +145,8 @@ window.FAMILIAS = {
       <div class="stat grande"><b id="sVan">0</b><span>Personas confirmadas</span></div>
       <div class="stat"><b id="sNo">0</b><span>No van</span></div>
       <div class="stat"><b id="sPend">0</b><span>Sin responder</span></div>
-      <div class="stat"><b id="sFam">0/0</b><span>Familias</span></div>
+      <div class="stat"><b id="sFam">0/0</b><span>Respondieron</span></div>
+      <div class="stat" style="grid-column:1 / -1"><b id="sVistos">0/0</b><span>Familias que ya vieron su link</span></div>
     </div>
     <div class="barra"><i class="s" id="bS"></i><i class="n" id="bN"></i></div>
     <div class="leyenda"><span><i style="background:var(--accent)"></i>Van</span><span><i style="background:rgba(255,120,110,.6)"></i>No van</span><span><i style="background:rgba(255,255,255,.15)"></i>Sin responder</span></div>
@@ -160,9 +164,13 @@ window.FAMILIAS = {
 
 <script>
   const C = window.INVITACION; aplicarTema();
+  try { localStorage.setItem("soy-logan", "1"); } catch {} // tus propias visitas no cuentan
   const $ = (id) => document.getElementById(id);
   const base = location.href.replace(/asistentes\.html.*$/, "");
-  let fams = [], filtro = "todas";
+  let fams = [], filtro = "todas", cargado = false;
+  const hace = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (m < 1) return "hace un momento"; if (m < 60) return `hace ${m} min`; const h = Math.round(m / 60);
+    if (h < 24) return `hace ${h} h`; return new Date(iso).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
   $("fecha").textContent = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", weekday: "long", day: "numeric", month: "long" }).format(new Date(C.inicio));
 
   async function cargar() {
@@ -173,7 +181,7 @@ window.FAMILIAS = {
       const resp = Object.fromEntries((f.respuestas || []).map(x => [x.nombre, x.asistira]));
       return { ...f, resp, respondio: (f.respuestas || []).length > 0 };
     });
-    pintar();
+    cargado = true; pintar();
     $("act").textContent = "En vivo · " + new Date().toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
     $("error").textContent = "";
   }
@@ -191,6 +199,7 @@ window.FAMILIAS = {
     fams.forEach(f => f.integrantes.forEach(n => { total++; if (!(n in f.resp)) pend++; else if (f.resp[n]) van++; else no++; }));
     $("sVan").textContent = van; $("sNo").textContent = no; $("sPend").textContent = pend;
     $("sFam").textContent = `${fams.filter(f => f.respondio).length}/${fams.length}`;
+    $("sVistos").textContent = cargado ? `${fams.filter(f => (f.vistas || 0) > 0 || f.respondio).length}/${fams.length}` : "…";
     $("bS").style.width = (total ? van / total * 100 : 0) + "%"; $("bN").style.width = (total ? no / total * 100 : 0) + "%";
 
     const vis = fams.filter(f => filtro === "todas" || (filtro === "resp" ? f.respondio : !f.respondio));
@@ -198,12 +207,18 @@ window.FAMILIAS = {
     for (const f of vis) {
       const d = document.createElement("div"); d.className = "card fam";
       const v = f.integrantes.filter(n => f.resp[n] === true).length;
-      d.innerHTML = `<div class="top"><h3></h3><span class="badge"></span></div><div class="chips"></div>
+      d.innerHTML = `<div class="top"><h3></h3><span class="badge"></span></div><div class="visto"></div><div class="chips"></div>
         <div class="acc"><button type="button" class="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar mensaje</span></button>
         <a class="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.1z"/></svg><span>WhatsApp</span></a></div>`;
       d.querySelector("h3").textContent = f.nombre;
       const bd = d.querySelector(".badge");
       bd.className = "badge " + (f.respondio ? "ok" : "pend"); bd.textContent = f.respondio ? `Van ${v} de ${f.integrantes.length}` : "Sin responder";
+      const vt = d.querySelector(".visto");
+      const ojo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      if (!cargado) vt.innerHTML = ojo + "<span>Cargando vistas…</span>";
+      else if (f.vistas > 0) { vt.classList.add("si"); vt.innerHTML = ojo + `<span>Visto ${f.vistas} ${f.vistas === 1 ? "vez" : "veces"}${f.abiertas ? " · abrió la invitación" : ""} · ${hace(f.ultima_vista)}</span>`; }
+      else if (f.respondio) { vt.classList.add("si"); vt.innerHTML = ojo + "<span>Ya lo vio (respondió antes del contador)</span>"; }
+      else vt.innerHTML = ojo + "<span>Aún no abre el link</span>";
       const ch = d.querySelector(".chips");
       f.integrantes.forEach(n => { const c = document.createElement("span"); c.className = "chip " + (!(n in f.resp) ? "pd" : f.resp[n] ? "si" : "no");
         c.textContent = (!(n in f.resp) ? "" : f.resp[n] ? "✓ " : "✕ ") + n; ch.appendChild(c); });

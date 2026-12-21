@@ -722,6 +722,16 @@ window.FAMILIAS = {
     return await r.json();
   }
   const local = (window.FAMILIAS || {})[codigo];
+  // Registrar que la familia vio / abrió su invitación (no cuenta las visitas de Logan)
+  let esLogan = false; try { esLogan = localStorage.getItem("soy-logan") === "1"; } catch {}
+  function registrar(tipo) {
+    if (!local || esLogan) return;
+    try { fetch(`${C.supabaseUrl}/rest/v1/cumple23_visitas`, { method: "POST", keepalive: true,
+      headers: { apikey: C.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ familia_codigo: codigo, tipo }) }).catch(() => {}); } catch {}
+  }
+  registrar("vista");
+  $("abrir").addEventListener("click", () => registrar("abierta"), { once: true });
   const iniciar = (f) => {
     if (!f) { // link sin familia o inválido
       $("sobreK").textContent = "Invitación"; $("sobreNombre").textContent = "Mis 18 años";
